@@ -1,0 +1,338 @@
+<!--
+  FAQ Section — custom HTML, styled to match your current site (black / white /
+  #c8b08d gold accent, Bebas Neue + Syne + Raleway) — same pattern as
+  templates/forms/new-inquiry-embed.html: no builder widget, no third-party
+  branding, fully stylable.
+
+  HOW TO USE:
+  1. In Showit, add a Code Embed / HTML Embed block to your Services page
+     wherever you want the FAQ section to sit.
+  2. Paste this entire file's contents into that block.
+  3. Replace the bracketed placeholders in the answers below — [2–6 weeks],
+     [$X,XXX–$XX,XXX], [two rounds], [X business days] — with your real
+     numbers. Everything else is ready to go as-is.
+  4. Point the "Book a Discovery Call" button's href="#" at your real
+     booking link.
+  5. Colors and fonts already match your site (pulled from two-twelvemedia.com).
+     To tweak them anyway, edit the --ttmfaq-* variables in the :root block
+     below — everything else references those variables.
+  6. This file loads Bebas Neue / Syne / Raleway from Google Fonts so the
+     section renders correctly even on a page that doesn't already load them.
+     If the page you're embedding this on already loads those fonts
+     (most of your site does), you can delete the three <link> tags right
+     below this comment — harmless either way, just a redundant font request.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  .ttmfaq-wrap {
+    --ttmfaq-accent: #c8b08d;
+    --ttmfaq-ink: #19191a;
+    --ttmfaq-black: #000000;
+    --ttmfaq-muted: #4a4a4a;
+    --ttmfaq-border: #dfdeda;
+    --ttmfaq-white: #ffffff;
+    --ttmfaq-radius: 4px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 96px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    background: var(--ttmfaq-white);
+    box-sizing: border-box;
+  }
+  .ttmfaq-wrap * {
+    box-sizing: border-box;
+  }
+
+  .ttmfaq-intro {
+    flex: 1 1 340px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .ttmfaq-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    background: var(--ttmfaq-ink);
+    color: var(--ttmfaq-accent);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 9px 18px;
+    border-radius: 999px;
+  }
+  .ttmfaq-heading {
+    margin: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+    color: var(--ttmfaq-black);
+  }
+  .ttmfaq-sub {
+    margin: 0;
+    max-width: 360px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ttmfaq-muted);
+  }
+  .ttmfaq-rule {
+    width: 56px;
+    height: 2px;
+    background: var(--ttmfaq-accent);
+    margin: 4px 0;
+  }
+  .ttmfaq-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .ttmfaq-cta-label {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ttmfaq-ink);
+  }
+  .ttmfaq-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    background: var(--ttmfaq-black);
+    color: var(--ttmfaq-white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 15px 26px;
+    border-radius: var(--ttmfaq-radius);
+    text-decoration: none;
+  }
+  .ttmfaq-cta-btn:hover {
+    background: var(--ttmfaq-ink);
+  }
+
+  .ttmfaq-list {
+    flex: 2 1 480px;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ttmfaq-item {
+    border-bottom: 1px solid var(--ttmfaq-border);
+    border-left: 3px solid transparent;
+    padding-left: 16px;
+  }
+  .ttmfaq-item.is-open {
+    border-left-color: var(--ttmfaq-accent);
+  }
+  .ttmfaq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 22px 4px;
+    text-align: left;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--ttmfaq-ink);
+  }
+  .ttmfaq-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--ttmfaq-white);
+    border: 1px solid var(--ttmfaq-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ttmfaq-item.is-open .ttmfaq-icon {
+    background: var(--ttmfaq-accent);
+  }
+  .ttmfaq-icon svg {
+    transform: rotate(0deg);
+    transform-origin: center;
+  }
+  .ttmfaq-item.is-open .ttmfaq-icon svg {
+    transform: rotate(45deg);
+  }
+  .ttmfaq-a {
+    display: none;
+    padding: 0 32px 24px 0;
+  }
+  .ttmfaq-item.is-open .ttmfaq-a {
+    display: block;
+  }
+  .ttmfaq-a p {
+    margin: 0;
+    max-width: 560px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ttmfaq-muted);
+  }
+
+  @media (max-width: 640px) {
+    .ttmfaq-wrap {
+      padding: 64px 20px;
+    }
+    .ttmfaq-heading {
+      font-size: 38px;
+    }
+  }
+</style>
+
+<div class="ttmfaq-wrap">
+  <div class="ttmfaq-intro">
+    <span class="ttmfaq-eyebrow">FAQ</span>
+    <h2 class="ttmfaq-heading">Frequently Asked<br>Questions</h2>
+    <p class="ttmfaq-sub">Everything you want to know before you book a call — process, pricing, timelines, and what we need from you.</p>
+    <div class="ttmfaq-rule"></div>
+    <div class="ttmfaq-cta">
+      <span class="ttmfaq-cta-label">Still have questions?</span>
+      <a class="ttmfaq-cta-btn" href="#">Book a Discovery Call</a>
+    </div>
+  </div>
+
+  <div class="ttmfaq-list" id="ttmfaqList">
+    <div class="ttmfaq-item is-open">
+      <button class="ttmfaq-q" type="button" aria-expanded="true">
+        <span>What services do you offer?</span>
+        <span class="ttmfaq-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="#19191a" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="#19191a" stroke-width="2"/></svg>
+        </span>
+      </button>
+      <div class="ttmfaq-a">
+        <p>We're a full-service video and brand strategy studio: commercial and brand video, content creation, motion graphics, post-production, and commercial photography. Most clients come to us for one video and stay on for an ongoing content partnership.</p>
+      </div>
+    </div>
+
+    <div class="ttmfaq-item">
+      <button class="ttmfaq-q" type="button" aria-expanded="false">
+        <span>What does the process look like, start to finish?</span>
+        <span class="ttmfaq-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="#19191a" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="#19191a" stroke-width="2"/></svg>
+        </span>
+      </button>
+      <div class="ttmfaq-a">
+        <p>Every project starts with a Discovery Call to get clear on your goals and audience. From there: pre-production (strategy, scripting, scheduling), the shoot, post-production (edit, color, sound, motion), then review and final delivery.</p>
+      </div>
+    </div>
+
+    <div class="ttmfaq-item">
+      <button class="ttmfaq-q" type="button" aria-expanded="false">
+        <span>How much does a video cost?</span>
+        <span class="ttmfaq-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="#19191a" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="#19191a" stroke-width="2"/></svg>
+        </span>
+      </button>
+      <div class="ttmfaq-a">
+        <p>It depends on scope: crew size, shoot days, and deliverables. Most projects fall between [$X,XXX&ndash;$XX,XXX]. You'll get a clear, itemized quote after your Discovery Call, before anything is booked.</p>
+      </div>
+    </div>
+
+    <div class="ttmfaq-item">
+      <button class="ttmfaq-q" type="button" aria-expanded="false">
+        <span>How long does a project take?</span>
+        <span class="ttmfaq-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="#19191a" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="#19191a" stroke-width="2"/></svg>
+        </span>
+      </button>
+      <div class="ttmfaq-a">
+        <p>Most projects run [2&ndash;6 weeks] from kickoff to final delivery, depending on complexity and how quickly we get feedback and approvals from your team.</p>
+      </div>
+    </div>
+
+    <div class="ttmfaq-item">
+      <button class="ttmfaq-q" type="button" aria-expanded="false">
+        <span>How many rounds of revisions are included?</span>
+        <span class="ttmfaq-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="#19191a" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="#19191a" stroke-width="2"/></svg>
+        </span>
+      </button>
+      <div class="ttmfaq-a">
+        <p>Every project includes [two rounds] of revisions on the final edit. Need more? We'll flag it and quote it before it happens, never after.</p>
+      </div>
+    </div>
+
+    <div class="ttmfaq-item">
+      <button class="ttmfaq-q" type="button" aria-expanded="false">
+        <span>Do you only work with Hampton Roads businesses?</span>
+        <span class="ttmfaq-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="#19191a" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="#19191a" stroke-width="2"/></svg>
+        </span>
+      </button>
+      <div class="ttmfaq-a">
+        <p>We're based in Virginia Beach, but we work with clients nationwide, on location or remotely for strategy and post. If the story's worth telling, we'll get there.</p>
+      </div>
+    </div>
+
+    <div class="ttmfaq-item">
+      <button class="ttmfaq-q" type="button" aria-expanded="false">
+        <span>We don't have a script or strategy yet &mdash; can you still help?</span>
+        <span class="ttmfaq-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="#19191a" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="#19191a" stroke-width="2"/></svg>
+        </span>
+      </button>
+      <div class="ttmfaq-a">
+        <p>Yes &mdash; that's where most projects start. Our brand strategy and creative development work shapes the story before a single frame is shot.</p>
+      </div>
+    </div>
+
+    <div class="ttmfaq-item">
+      <button class="ttmfaq-q" type="button" aria-expanded="false">
+        <span>How do we get started?</span>
+        <span class="ttmfaq-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="#19191a" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="#19191a" stroke-width="2"/></svg>
+        </span>
+      </button>
+      <div class="ttmfaq-a">
+        <p>Book a Discovery Call. It's a free, no-pressure conversation about your project, timeline, and budget, and we'll follow up with a proposal within [X business days].</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var items = document.querySelectorAll('#ttmfaqList .ttmfaq-item');
+  items.forEach(function (item) {
+    var btn = item.querySelector('.ttmfaq-q');
+    btn.addEventListener('click', function () {
+      var wasOpen = item.classList.contains('is-open');
+      items.forEach(function (i) {
+        i.classList.remove('is-open');
+        i.querySelector('.ttmfaq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+</script>
