@@ -12,19 +12,18 @@
   1. In Showit, add a Code Embed / HTML Embed block to your Services page
      wherever you want the FAQ section to sit.
   2. Paste this entire file's contents into that block.
-  3. Replace the bracketed placeholders in the answers below —
-     [$X,XXX–$XX,XXX] and [X business days] — with your real numbers.
-     Everything else is ready to go as-is.
-  4. Point the "Book a Discovery Call" button's href="#" at your real
+  3. Point the "Book a Discovery Call" button's href="#" at your real
      booking link.
-  5. Colors and fonts already match your site (pulled from two-twelvemedia.com).
+  4. Colors and fonts already match your site (pulled from two-twelvemedia.com).
      To tweak them anyway, edit the --ttmfaq-* variables in the :root block
      below — everything else references those variables.
-  6. This file loads Bebas Neue / Syne / Raleway from Google Fonts so the
+  5. This file loads Bebas Neue / Syne / Raleway from Google Fonts so the
      section renders correctly even on a page that doesn't already load them.
      If the page you're embedding this on already loads those fonts
      (most of your site does), you can delete the three <link> tags right
      below this comment — harmless either way, just a redundant font request.
+  6. All questions start closed — none of the answers show until a visitor
+     clicks a question.
 -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -229,51 +228,51 @@
   </div>
 
   <div class="ttmfaq-list" id="ttmfaqList">
-    <div class="ttmfaq-item is-open">
-      <button class="ttmfaq-q" type="button" aria-expanded="true">
-        <span>What services do you offer?</span>
+    <div class="ttmfaq-item">
+      <button class="ttmfaq-q" type="button" aria-expanded="false">
+        <span>What does a video production project include from start to finish?</span>
         <span class="ttmfaq-icon" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="currentColor" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="currentColor" stroke-width="2"/></svg>
         </span>
       </button>
       <div class="ttmfaq-a">
-        <p>We're a full-service video and brand strategy studio: commercial and brand video, content creation, motion graphics, post-production, and commercial photography. Most clients come to us for one video and stay on for an ongoing content partnership.</p>
+        <p>Every Two Twelve Media project covers the full process: strategy, creative concept, scripting, planning, filming and post-production. It starts with a discovery call about your goals, audience and where the video will live. We then build the concept, script, shot list and schedule. On shoot day our crew brings cinematic camera, lighting and audio. Post-production covers editing, color grading, sound design, licensed music and motion graphics. You review the cuts and receive final files formatted for your website, social media, TV or events. One Virginia Beach team handles it from first idea to final delivery.</p>
       </div>
     </div>
 
     <div class="ttmfaq-item">
       <button class="ttmfaq-q" type="button" aria-expanded="false">
-        <span>What does the process look like, start to finish?</span>
+        <span>How long does a typical video project take?</span>
         <span class="ttmfaq-icon" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="currentColor" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="currentColor" stroke-width="2"/></svg>
         </span>
       </button>
       <div class="ttmfaq-a">
-        <p>Every project starts with a Discovery Call to get clear on your goals and audience. From there: pre-production (strategy, scripting, scheduling), the shoot, post-production (edit, color, sound, motion), then review and final delivery.</p>
+        <p>Most projects take 3-6 weeks from kickoff to final delivery. Short social videos can be ready in 1-2 weeks. Brand films and commercials with scripting, several locations or animation take 6-8 weeks. A typical schedule is one to two weeks of pre-production, one or two shoot days, then two to three weeks of editing and revisions. Have a launch date or event deadline? Tell us on the discovery call and we will plan the schedule around it.</p>
       </div>
     </div>
 
     <div class="ttmfaq-item">
       <button class="ttmfaq-q" type="button" aria-expanded="false">
-        <span>How much does a video cost?</span>
+        <span>What kinds of businesses do you work with?</span>
         <span class="ttmfaq-icon" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="currentColor" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="currentColor" stroke-width="2"/></svg>
         </span>
       </button>
       <div class="ttmfaq-a">
-        <p>It depends on scope: crew size, shoot days, and deliverables. Most projects fall between [$X,XXX&ndash;$XX,XXX]. You'll get a clear, itemized quote after your Discovery Call, before anything is booked.</p>
+        <p>We create video for businesses and organizations across Hampton Roads, with deep experience in healthcare and food and hospitality. Our clients also include universities, nonprofits, retailers, agencies and corporate event teams. If you have a story to tell and an audience to reach, we can build the video to do it.</p>
       </div>
     </div>
 
     <div class="ttmfaq-item">
       <button class="ttmfaq-q" type="button" aria-expanded="false">
-        <span>How do we get started?</span>
+        <span>Do you work outside Hampton Roads?</span>
         <span class="ttmfaq-icon" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="0" x2="7" y2="14" stroke="currentColor" stroke-width="2"/><line x1="0" y1="7" x2="14" y2="7" stroke="currentColor" stroke-width="2"/></svg>
         </span>
       </button>
       <div class="ttmfaq-a">
-        <p>Book a Discovery Call. It's a free, no-pressure conversation about your project, timeline, and budget, and we'll follow up with a proposal within [X business days].</p>
+        <p>Yes. Two Twelve Media is based in Virginia Beach and serves all of Hampton Roads: Virginia Beach, Norfolk, Chesapeake, Portsmouth, Suffolk, Hampton and Newport News. We also travel for projects across Virginia, Washington D.C., North Carolina, and nationwide.</p>
       </div>
     </div>
   </div>
