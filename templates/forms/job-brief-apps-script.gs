@@ -26,12 +26,12 @@
  *      assigned worker gets the branded brief automatically.
  */
 
-// ---------- BRAND / CONFIG — edit these for your studio ----------
-const STUDIO_NAME = "[Your Studio Name]";
-const STUDIO_LOGO_URL = "";           // hosted image URL (https://...) — leave blank for a text-only header
-const BRAND_ACCENT = "#D97706";       // section-label / accent color, hex
-const BRAND_INK = "#1C1917";          // header bar + body text color, hex
-const PM_CONTACT = "[Producer/PM Name] — [phone or email]"; // shown as "questions? contact..."
+// ---------- BRAND / CONFIG — Two Twelve Media ----------
+const STUDIO_NAME = "Two Twelve Media";
+const STUDIO_LOGO_URL = "https://static.showit.co/v2/292506/CCftvlQe3LnXNHeop0m26w/primary_logo_2.png/variant/400/webp";
+const BRAND_ACCENT = "#C8B08D";       // section-label / accent color — brand tan/gold
+const BRAND_INK = "#19191A";          // header bar + body text color — brand near-black
+const PM_CONTACT = "[Producer/PM Name] — [phone or email]"; // shown as "questions? contact..." — fill this in
 const OFFICE_CC_EMAIL = "";           // optional: your own address, CC'd on every brief sent — leave blank to skip
 // -------------------------------------------------------------------
 
