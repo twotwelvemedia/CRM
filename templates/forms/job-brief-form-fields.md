@@ -10,9 +10,14 @@ the resulting email.
 
 ## 1. Build the Google Form
 
-Go to forms.google.com → Blank form → title it "Job Brief." Add the questions below **in this
-order, with these exact titles** — the Apps Script reads responses by question title, so a
-title that doesn't match exactly will come through blank in the email.
+**Fastest way:** run `job-brief-form-builder-script.gs` once — it generates the entire 18-question
+Form for you (titled to match the email script below), left unpublished so you can review it
+before anyone can submit to it. Full steps are in the comment at the top of that file:
+script.google.com → paste it in → run `buildForm` → open the link in the log → review → Publish.
+
+**Manual alternative:** go to forms.google.com → Blank form → title it "Job Brief." Add the
+questions below **in this order, with these exact titles** — the Apps Script reads responses
+by question title, so a title that doesn't match exactly will come through blank in the email.
 
 | # | Question Title | Type | Required |
 |---|---|---|---|
@@ -41,8 +46,15 @@ access the Form — it's an internal tool, not public.
 
 ## 2. Link a response Spreadsheet
 
-Responses tab → click the green Sheets icon → "Create a new spreadsheet." This is required —
-the Apps Script reads from this Sheet, not from the Form directly.
+Responses tab → click the green Sheets icon → **"Create a new spreadsheet"** (not "Select
+existing"). This is required — the Apps Script reads from this Sheet, not from the Form
+directly — and letting the Form create its own sheet guarantees the column headers exactly
+match the question titles, which is what the email script keys off of.
+
+A separate spreadsheet, "Job Brief — Jobs & Responses," already exists in your Drive with the
+same columns laid out by hand. It's there as an optional manual-entry fallback if you ever want
+to log or re-send a brief without going through the Form UI — it isn't wired to auto-send on
+its own, so for the automated flow, use the sheet the Form creates in this step.
 
 ## 3. Install the script
 
