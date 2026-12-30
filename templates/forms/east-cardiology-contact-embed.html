@@ -4,24 +4,36 @@
   WHY THIS EXISTS:
   Showit's built-in Form element always emails whoever owns the Showit
   account (your agency's account), not the client. This embed replaces
-  that element with a plain HTML form that posts straight to FormSubmit.co,
+  that element with a plain HTML form that posts straight to Web3Forms,
   a free form-to-email relay — so submissions land in East Cardiology's
-  inbox instead of yours. No branding is added to the page, and East
-  Cardiology doesn't need to create any account.
+  inbox instead of yours. No branding is added to the page.
+
+  NOTE (Dec 2026): this file originally used FormSubmit.co. That
+  service's domain stopped resolving in DNS (confirmed via two
+  independent public DNS resolvers — it's simply down), which is why
+  the submit button was erroring for every visitor. It's been replaced
+  with Web3Forms, verified reachable as of this writing. Don't assume
+  any single free relay stays up forever — if this one ever breaks the
+  same way, check whether its domain still resolves before debugging
+  anything else.
 
   HOW TO USE:
-  1. In Showit, delete/hide the existing native Form element on the
-     Contact page and add a Code Embed / HTML Embed block in its place.
-  2. Paste this entire file's contents into that block, and publish.
-  3. One-time activation: submit the form yourself once after publishing.
-     FormSubmit will send an email to contact@eastcardiology.com with an
-     "Activate Form" link. Have East Cardiology (or whoever checks that
-     inbox) click it — until they do, submissions won't be delivered.
-     Submissions made before activation are not queued or retried, so
-     re-submit the test form after it's activated to confirm delivery.
-  4. To send to a different address later, change EMAIL_ADDRESS below and
-     repeat the one-time activation step for the new address.
-  5. Adjust the colors in the --ecf-* variables near the top of the
+  1. Go to https://web3forms.com and enter contact@eastcardiology.com.
+     Web3Forms emails that inbox a free Access Key instantly — no
+     account, password, or sign-up required.
+  2. Below, find the line that says:
+       const ACCESS_KEY = "PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE";
+     and paste the real Access Key in place of the placeholder text.
+  3. In Showit, delete/hide the existing native Form element on the
+     Contact page, add a Code Embed / HTML Embed block in its place,
+     and paste this entire file's contents into it. Publish.
+  4. Test it: submit the form once yourself and confirm the email
+     arrives at contact@eastcardiology.com (check spam the first time).
+     Unlike FormSubmit, Web3Forms needs no separate activation step —
+     a valid key delivers immediately.
+  5. To send to a different address later, generate a new Access Key
+     for that address at web3forms.com and swap it in below.
+  6. Adjust the colors in the --ecf-* variables near the top of the
      <style> block to match East Cardiology's brand.
 -->
 
@@ -144,8 +156,8 @@
 
 <script>
 (function () {
-  const EMAIL_ADDRESS = "contact@eastcardiology.com";
-  const ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL_ADDRESS;
+  const ACCESS_KEY = "PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE";
+  const ENDPOINT = "https://api.web3forms.com/submit";
 
   const form = document.getElementById("ecfContactForm");
   const submitBtn = document.getElementById("ecfSubmitBtn");
@@ -153,6 +165,12 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+
+    if (ACCESS_KEY.indexOf("PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE") !== -1) {
+      status.textContent = "Form isn't connected yet — add your Web3Forms Access Key in the embed code.";
+      status.className = "ecf-status error";
+      return;
+    }
 
     const name = document.getElementById("ecfName").value;
     const email = document.getElementById("ecfEmail").value;
@@ -171,20 +189,19 @@
         "Accept": "application/json"
       },
       body: JSON.stringify({
+        access_key: ACCESS_KEY,
+        subject: "New message from eastcardiology.com contact form",
+        replyto: email,
+        botcheck: "",
         Name: name,
         Email: email,
         Phone: phone,
-        Message: message,
-        _subject: "New message from eastcardiology.com contact form",
-        _template: "table",
-        _replyto: email
+        Message: message
       })
     })
-      .then(function (res) {
-        if (!res.ok) throw new Error("Request failed");
-        return res.json();
-      })
-      .then(function () {
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data.success) throw new Error(data.message || "Request failed");
         form.reset();
         status.textContent = "Thank you for contacting us. We will be in touch soon. God Bless.";
         status.className = "ecf-status success";
