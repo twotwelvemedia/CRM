@@ -47,7 +47,7 @@ Used by **Commercial**, **Brand Story**, and **Conference** — build this once,
 - [ ] Talent/crew booked (on-camera talent, models, VO artist)
 - [ ] Model/location releases prepared
 - [ ] Equipment list finalized & gear reserved
-- [ ] Shoot day schedule/call sheet sent to crew & client
+- [ ] Shoot day schedule/call sheet sent to crew & client (crew brief: `templates/forms/job-brief-form-fields.md` — Google Form + auto-email, not a Plutio form)
 - [ ] Weather/backup date contingency confirmed (if outdoor)
 
 ### Task Group 3 — Production
