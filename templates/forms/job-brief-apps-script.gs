@@ -158,7 +158,10 @@ function buildHtml_(v) {
     row_("On-Site Contact", v[FIELD.onsiteContact]) +
     "</table>";
 
-  return '<div style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;background:#fff;">' +
+  return '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#fff;">' +
+    '<div style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;background:#fff;">' +
     '<table style="width:100%;border-collapse:collapse;">' +
     '<tr><td style="background:' + BRAND_INK + ';padding:20px 28px;">' + logo +
     '<div style="color:#fff;font-size:22px;font-weight:700;margin-top:10px;">Job Brief</div>' +
@@ -176,7 +179,8 @@ function buildHtml_(v) {
     '<p style="margin:0;font-size:13px;color:#78716C;">Questions before the shoot? Contact ' + escapeHtml_(v[FIELD.pmContact] || "the office") + ".</p>" +
     '<p style="margin:8px 0 0 0;font-size:13px;color:#78716C;">— ' + escapeHtml_(STUDIO_NAME) + "</p>" +
     "</td></tr>" +
-    "</table></div>";
+    "</table></div>" +
+    "</body></html>";
 }
 
 function buildText_(v) {
