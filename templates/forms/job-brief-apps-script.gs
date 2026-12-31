@@ -31,8 +31,9 @@ const STUDIO_NAME = "Two Twelve Media";
 const STUDIO_LOGO_URL = "https://static.showit.co/v2/292506/CCftvlQe3LnXNHeop0m26w/primary_logo_2.png/variant/400/webp";
 const BRAND_ACCENT = "#C8B08D";       // section-label / accent color — brand tan/gold
 const BRAND_INK = "#19191A";          // header bar + body text color — brand near-black
-const PM_CONTACT = "[Producer/PM Name] — [phone or email]"; // shown as "questions? contact..." — fill this in
 const OFFICE_CC_EMAIL = "";           // optional: your own address, CC'd on every brief sent — leave blank to skip
+// Note: who the worker should contact with questions ("PM Contact") is NOT a
+// constant — it changes per job, so it's its own Form question instead (see FIELD.pmContact).
 // -------------------------------------------------------------------
 
 // Google Form question titles -> internal keys. If you rename a question in
@@ -41,6 +42,7 @@ const FIELD = {
   workerName: "Worker Name",
   workerEmail: "Worker Email",
   role: "Role on This Job",
+  pmContact: "Producer/PM Contact (Name & Phone or Email)",
   client: "Client / Company Name",
   project: "Project / Event Name",
   projectType: "Project Type",
@@ -171,7 +173,7 @@ function buildHtml_(v) {
     section_("Weather / Backup Plan", plainOrDash_(v[FIELD.weather])) +
     section_("Special Notes", plainOrDash_(v[FIELD.notes])) +
     '<tr><td style="padding:22px 28px 26px 28px;border-top:1px solid #E7E5E4;margin-top:10px;">' +
-    '<p style="margin:0;font-size:13px;color:#78716C;">Questions before the shoot? Contact ' + escapeHtml_(PM_CONTACT) + ".</p>" +
+    '<p style="margin:0;font-size:13px;color:#78716C;">Questions before the shoot? Contact ' + escapeHtml_(v[FIELD.pmContact] || "the office") + ".</p>" +
     '<p style="margin:8px 0 0 0;font-size:13px;color:#78716C;">— ' + escapeHtml_(STUDIO_NAME) + "</p>" +
     "</td></tr>" +
     "</table></div>";
@@ -200,6 +202,6 @@ function buildText_(v) {
     block("Talent on Set", v[FIELD.talent]) +
     block("Weather / Backup Plan", v[FIELD.weather]) +
     block("Special Notes", v[FIELD.notes]) +
-    "Questions before the shoot? Contact " + PM_CONTACT + ".\n\n" +
+    "Questions before the shoot? Contact " + (v[FIELD.pmContact] || "the office") + ".\n\n" +
     "— " + STUDIO_NAME;
 }

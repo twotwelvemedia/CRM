@@ -24,21 +24,22 @@ by question title, so a title that doesn't match exactly will come through blank
 | 1 | Worker Name | Short answer | Yes |
 | 2 | Worker Email | Short answer — set Response validation → Text → "Email address" | Yes |
 | 3 | Role on This Job | Multiple choice: Lead Photographer, Second Shooter, Videographer, Video + Photo, Assistant/PA | Yes |
-| 4 | Client / Company Name | Short answer | Yes |
-| 5 | Project / Event Name | Short answer | Yes |
-| 6 | Project Type | Dropdown: Commercial, Brand Story, Conference, Podcast, Other | No |
-| 7 | Shoot Date | Date | Yes |
-| 8 | Call Time | Time | Yes |
-| 9 | Estimated Wrap Time | Time | No |
-| 10 | Location Name / Address | Paragraph | Yes |
-| 11 | Parking / Access Notes | Paragraph | No |
-| 12 | On-Site Contact (Name & Phone) | Short answer | No |
-| 13 | Timeline / Run of Show | Paragraph — one line per item, e.g. "9:00 AM – Crew arrival & setup" | Yes |
-| 14 | Shots to Get | Paragraph — one shot per line, e.g. "Wide establishing shot of venue exterior" | Yes |
-| 15 | Equipment Needed / Provided | Paragraph | No |
-| 16 | Talent on Set | Short answer | No |
-| 17 | Weather / Backup Plan | Paragraph | No (set Yes if an outdoor shoot) |
-| 18 | Special Notes / Instructions | Paragraph | No |
+| 4 | Producer/PM Contact (Name & Phone or Email) | Short answer — who the worker should contact with questions before the shoot; changes per job, so it's asked here rather than fixed in the script | Yes |
+| 5 | Client / Company Name | Short answer | Yes |
+| 6 | Project / Event Name | Short answer | Yes |
+| 7 | Project Type | Dropdown: Commercial, Brand Story, Conference, Podcast, Other | No |
+| 8 | Shoot Date | Date | Yes |
+| 9 | Call Time | Time | Yes |
+| 10 | Estimated Wrap Time | Time | No |
+| 11 | Location Name / Address | Paragraph | Yes |
+| 12 | Parking / Access Notes | Paragraph | No |
+| 13 | On-Site Contact (Name & Phone) | Short answer | No |
+| 14 | Timeline / Run of Show | Paragraph — one line per item, e.g. "9:00 AM – Crew arrival & setup" | Yes |
+| 15 | Shots to Get | Paragraph — one shot per line, e.g. "Wide establishing shot of venue exterior" | Yes |
+| 16 | Equipment Needed / Provided | Paragraph | No |
+| 17 | Talent on Set | Short answer | No |
+| 18 | Weather / Backup Plan | Paragraph | No (set Yes if an outdoor shoot) |
+| 19 | Special Notes / Instructions | Paragraph | No |
 
 In Form Settings, under "Responses," make sure **"Restrict to users in your organization"** is
 off (or set correctly for your Workspace) so anyone on your team who needs to send a brief can
@@ -65,18 +66,21 @@ its own, so for the automated flow, use the sheet the Form creates in this step.
 
 ## 4. Brand it
 
-At the top of the script, edit the BRAND / CONFIG constants:
+`job-brief-apps-script.gs` already ships pre-branded for Two Twelve Media — real logo, accent
+color (`#C8B08D`), and ink color (`#19191A`), pulled directly from two-twelvemedia.com. You
+shouldn't need to touch the BRAND / CONFIG constants at the top unless something changes:
 
-- `STUDIO_NAME` — your studio's name, shown in the email header and sign-off.
-- `STUDIO_LOGO_URL` — a hosted image URL (e.g. a logo image uploaded to Drive and shared
-  "Anyone with the link," or hosted on your website) for the email header. Leave blank for a
-  clean text-only header using `STUDIO_NAME`.
+- `STUDIO_NAME` — shown in the email header and sign-off.
+- `STUDIO_LOGO_URL` — hosted image URL for the email header. Leave blank for a clean text-only
+  header using `STUDIO_NAME` instead.
 - `BRAND_ACCENT` — hex color for section labels.
 - `BRAND_INK` — hex color for the header bar and body text.
-- `PM_CONTACT` — who the worker should contact with questions before the shoot (name + phone
-  or email).
 - `OFFICE_CC_EMAIL` — optional; set this to your own address to get a copy of every brief sent.
   Leave blank to skip.
+
+Who the worker should contact with questions before the shoot is **not** one of these constants
+— it changes per job, so it's its own Form question ("Producer/PM Contact") instead, filled in
+each time.
 
 ## 5. Install the trigger (one-time)
 

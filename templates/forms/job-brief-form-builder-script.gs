@@ -34,6 +34,7 @@ const PLAN = {
     { "required": true, "title": "Worker Name", "type": "short_text" },
     { "help": "The worker's email address — the branded brief is sent here.", "required": true, "title": "Worker Email", "type": "short_text" },
     { "options": ["Lead Photographer", "Second Shooter", "Videographer", "Video + Photo", "Assistant/PA"], "required": true, "title": "Role on This Job", "type": "single_choice" },
+    { "help": "Who the worker should reach out to with questions before the shoot — changes per job.", "required": true, "title": "Producer/PM Contact (Name & Phone or Email)", "type": "short_text" },
     { "required": true, "title": "Client / Company Name", "type": "short_text" },
     { "required": true, "title": "Project / Event Name", "type": "short_text" },
     { "options": ["Commercial", "Brand Story", "Conference", "Podcast", "Other"], "required": false, "title": "Project Type", "type": "dropdown" },
