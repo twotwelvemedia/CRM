@@ -28,7 +28,7 @@
 
 // ---------- BRAND / CONFIG — Two Twelve Media ----------
 const STUDIO_NAME = "Two Twelve Media";
-const STUDIO_LOGO_URL = "https://static.showit.co/v2/292506/CCftvlQe3LnXNHeop0m26w/primary_logo_2.png/variant/400/webp";
+const STUDIO_LOGO_URL = "https://lh3.googleusercontent.com/d/1tEvWKNZCUbud0SmhepoJcIZRIsS8rzxf";
 const BRAND_ACCENT = "#C8B08D";       // section-label / accent color — brand tan/gold
 const BRAND_INK = "#19191A";          // header bar + body text color — brand near-black
 const OFFICE_CC_EMAIL = "";           // optional: your own address, CC'd on every brief sent — leave blank to skip
