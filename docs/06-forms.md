@@ -53,18 +53,19 @@ On submit → Automation #2 (docs/09): creates a Contact in Plutio, then emails 
 
 Completing this form is the exit criteria for Sales Pipeline Stage 3 ("Discovery Call Completed") — see docs/02.
 
-## Form 3 — Shoot Day Logistics (internal, shared with crew and client)
+## Form 3 — Job Brief (sent to crew, built on Google, not Plutio)
 
-| Field | Type | Required |
-|---|---|---|
-| Shoot Date(s) | Date | Yes |
-| Call Time | Time | Yes |
-| Location Address | Text | Yes |
-| Parking/Access Notes | Long Text | No |
-| Point of Contact On-Site | Text (name + phone) | Yes |
-| Talent Call Times | Text | No |
-| Equipment Checklist | Checkbox list | No |
-| Weather Backup Plan | Long Text | No (Yes if outdoor shoot) |
+**Built on Google Forms + Apps Script, not Plutio's Forms builder.** This one goes to crew
+(photographers/videographers), not clients, and the whole point is a worker gets a
+ready-to-read, branded email the moment the office submits it — no separate "share this task"
+step inside whatever CRM you're running. It has no dependency on Plutio or SuiteDash, so it
+keeps working regardless of which CRM platform you're on.
+
+Ready-to-use files: `templates/forms/job-brief-form-fields.md` (the exact Google Form to build,
+field by field) and `templates/forms/job-brief-apps-script.gs` (the Apps Script that watches
+the Form's response Sheet and auto-emails the assigned worker a branded breakdown — client,
+date, location, timeline, shot list, equipment, notes). Full setup and branding instructions
+are in the `.md` file; it's a one-time ~10 minute setup, then it's fill-in-and-submit per job.
 
 ## Form 4 — Client Feedback / Revision Request (attached to the review link)
 
